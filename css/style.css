@@ -1,0 +1,64 @@
+/* ===================================================
+   Custom CSS for Teh Senja
+   Only for features NOT provided by Bootstrap 5
+   =================================================== */
+
+/* 1. Brand color variables (LAB 1: changed from coffee brown to tea green) */
+:root {
+  --coffee-dark: #12302b;
+  --coffee-brown: #2f6b5b;
+  --coffee-gold: #f0b357;
+  --coffee-gold-hover: #dd9b38;
+}
+
+/* 2. Offset anchor jumps so the sticky navbar doesn't cover headings */
+section {
+  scroll-margin-top: 70px;
+}
+
+/* 3. Custom hero gradient & 60vh height (not built into Bootstrap) */
+.hero-section {
+  min-height: 60vh;
+  background: linear-gradient(135deg, var(--coffee-dark), var(--coffee-brown));
+
+  /* LAB 4: Background photo with a dark overlay so the white text stays readable
+     (../ is needed because style.css is inside css/) */
+  background: linear-gradient(rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.58)), url("../images/hero.jpg") center/cover no-repeat;
+}
+
+/* 4. Custom brand button & badge colors */
+.btn-coffee {
+  background-color: var(--coffee-gold);
+  border-color: var(--coffee-gold);
+  color: var(--coffee-dark);
+}
+
+.btn-coffee:hover,
+.btn-coffee:focus {
+  background-color: var(--coffee-gold-hover);
+  border-color: var(--coffee-gold-hover);
+  color: #1a110c;
+}
+
+.bg-coffee {
+  background-color: var(--coffee-brown);
+  color: #ffffff;
+}
+
+/* 5. Smooth hover lift & subtle image zoom on menu cards */
+.menu-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12) !important;
+}
+
+.menu-card .ratio img {
+  transition: transform 0.35s ease;
+}
+
+.menu-card:hover .ratio img {
+  transform: scale(1.06);
+}
